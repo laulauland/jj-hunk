@@ -195,14 +195,7 @@ fn path_with_jj_hunk() -> String {
 
 fn jj_hunk_bin() -> PathBuf {
     // Use the binary built by `cargo test`
-    let mut path = std::env::current_exe()
-        .unwrap()
-        .parent()
-        .unwrap()
-        .parent()
-        .unwrap()
-        .to_path_buf();
-    path.push("jj-hunk");
+    let path = PathBuf::from(env!("CARGO_BIN_EXE_jj-hunk"));
     assert!(
         path.exists(),
         "jj-hunk binary not found at {:?}. Run `cargo build` first.",
